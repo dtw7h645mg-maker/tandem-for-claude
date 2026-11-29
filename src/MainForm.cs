@@ -474,15 +474,19 @@ namespace Tandem
             });
             keep.Checked = store.KeepInTray;
 
-            Item(menu, "Add " + AppInfo.Name + " to the Start menu", delegate
+            if (!Installer.RunningInstalled)
             {
-                try
+                bool update = Installer.IsInstalled;
+                Item(menu, update ? "Update the installed app to this copy" : "Install " + AppInfo.Name + " as an app (Start menu, Settings > Apps)", delegate
                 {
-                    Shortcuts.CreateForApp(Environment.SpecialFolder.Programs);
-                    SetNote(AppInfo.Title + " is now in the Start menu.");
-                }
-                catch (Exception ex) { Problem(ex); }
-            });
+                    try
+                    {
+                        Installer.Install();
+                        SetNote(AppInfo.Title + " is installed: find it in the Start menu. Shortcuts now open the installed app, so this copy can be deleted.");
+                    }
+                    catch (Exception ex) { Problem(ex); }
+                });
+            }
             Item(menu, "Create desktop shortcut for " + AppInfo.Name, delegate
             {
                 try

@@ -30,7 +30,7 @@ namespace Tandem
 
         static void Create(string lnkPath, string arguments, string description)
         {
-            string exe = Application.ExecutablePath;
+            string exe = Installer.ShortcutTarget;
             object shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
             try
             {
@@ -41,6 +41,44 @@ namespace Tandem
                 link.Description = description;
                 link.IconLocation = exe + ",0";
                 link.Save();
+            }
+            finally
+            {
+                Marshal.FinalReleaseComObject(shell);
+            }
+        }
+
+        /// <summary>The program a shortcut opens, or null when it cannot be read.</summary>
+        public static string TargetOf(string lnkPath)
+        {
+            object shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+            try
+            {
+                dynamic link = ((dynamic)shell).CreateShortcut(lnkPath);
+                string target = link.TargetPath;
+                return string.IsNullOrEmpty(target) ? null : target;
+            }
+            catch (Exception) { return null; }
+            finally
+            {
+                Marshal.FinalReleaseComObject(shell);
+            }
+        }
+
+        /// <summary>Points a shortcut at another exe and keeps its arguments. False when it already pointed there.</summary>
+        public static bool Retarget(string lnkPath, string exe)
+        {
+            object shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+            try
+            {
+                dynamic link = ((dynamic)shell).CreateShortcut(lnkPath);
+                string current = link.TargetPath;
+                if (string.Equals(current, exe, StringComparison.OrdinalIgnoreCase)) return false;
+                link.TargetPath = exe;
+                link.WorkingDirectory = Path.GetDirectoryName(exe);
+                link.IconLocation = exe + ",0";
+                link.Save();
+                return true;
             }
             finally
             {

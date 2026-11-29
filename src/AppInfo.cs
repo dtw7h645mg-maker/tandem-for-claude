@@ -3,8 +3,8 @@ using System.Reflection;
 [assembly: AssemblyTitle("Tandem for Claude")]
 [assembly: AssemblyProduct("Tandem for Claude")]
 [assembly: AssemblyDescription("Run several Claude Desktop accounts side by side. Unofficial tool.")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace Tandem
 {
@@ -13,7 +13,7 @@ namespace Tandem
     {
         public const string Name = "Tandem";                // exe name and settings folder
         public const string Title = "Tandem for Claude";    // window title and shortcuts
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
         public const string Tagline = "Run several Claude Desktop accounts side by side.";
         public const string Disclaimer =
             "Unofficial tool. Not made by, affiliated with or endorsed by Anthropic.\n" +

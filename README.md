@@ -11,12 +11,16 @@ Claude Desktop lets you sign in to one account at a time. Tandem opens it a seco
 ## Download
 
 1. Get `Tandem.exe` from the [latest release](../../releases/latest).
-2. Put it in a folder where it can stay, for example `Documents\Tandem`. Shortcuts point to wherever the file is.
-3. Double-click it.
+2. Double-click it.
+3. In the ⚙ menu, click **Install Tandem as an app**. Tandem copies itself to `%LOCALAPPDATA%\Programs\Tandem for Claude` and appears in the Start menu and in **Settings > Apps**, like any other app. The downloaded file can then be deleted.
 
 The file is not code-signed, so the first time Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. If you would rather not trust a download, [build it yourself](#build-it-yourself) in a few seconds.
 
-**You need:** Windows 10 or 11, and [Claude Desktop](https://claude.ai/download) installed and opened once. Nothing else: no installer, no runtime, no account.
+Installing is optional: `Tandem.exe` also runs from any folder as it is. It needs no admin rights either way.
+
+To remove it, uninstall **Tandem for Claude** in **Settings > Apps**. Open Claude windows keep running, and your profiles and their logins stay on the PC.
+
+**You need:** Windows 10 or 11, and [Claude Desktop](https://claude.ai/download) installed and opened once. Nothing else: no runtime, no account.
 
 ## How to use it
 
@@ -44,6 +48,8 @@ Tandem.exe --launch NAME      start one profile, or bring it to the front
 Tandem.exe --stop NAME        stop one profile and everything it started
 Tandem.exe --side-by-side     put the open Claude windows next to each other
 Tandem.exe --list             print the profiles and their state
+Tandem.exe --install          install as an app: Start menu and Settings > Apps
+Tandem.exe --uninstall        remove the app (profiles and logins stay)
 ```
 
 ## How it works
@@ -61,6 +67,7 @@ Your normal Claude is started with no additions at all.
 
 | What | Where |
 | --- | --- |
+| The app, once installed | `%LOCALAPPDATA%\Programs\Tandem for Claude\Tandem.exe` |
 | Tandem's settings | `%USERPROFILE%\.tandem\config.json` |
 | Each new profile | `%USERPROFILE%\.tandem\profiles\<name>` |
 

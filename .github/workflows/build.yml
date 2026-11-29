@@ -56,7 +56,7 @@ jobs:
             dist/Tandem-for-Claude.zip
             dist/SHA256.txt
           body: |
-            **Download `Tandem.exe`**, put it in a folder where it can stay, and double-click it.
+            **Download `Tandem.exe`** and double-click it. In the ⚙ menu, click **Install Tandem as an app**: it then sits in the Start menu and in Settings > Apps like any other app. No admin rights needed. It also runs from any folder without installing.
 
             Free and open source. Runs several Claude Desktop accounts side by side on Windows 10 and 11. It never goes online.
 

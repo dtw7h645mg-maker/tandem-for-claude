@@ -13,14 +13,17 @@ namespace Tandem
             "  Tandem.exe --launch NAME    start one profile, or bring it to the front\n" +
             "  Tandem.exe --stop NAME      stop one profile and everything it started\n" +
             "  Tandem.exe --side-by-side   put the open Claude windows next to each other\n" +
-            "  Tandem.exe --list           print the profiles and their state\n";
+            "  Tandem.exe --list           print the profiles and their state\n" +
+            "  Tandem.exe --install        install as an app: Start menu and Settings > Apps\n" +
+            "  Tandem.exe --uninstall      remove the app (profiles and logins stay)\n";
 
         [STAThread]
         static int Main(string[] args)
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            bool quiet = args.Length > 0 && (args[0] == "--list" || args[0] == "--help");
+            bool quiet = args.Length > 0 && (args[0] == "--list" || args[0] == "--help" || args[0] == "--install"
+                                             || Array.IndexOf(args, "--quiet") > 0);
             try
             {
                 if (args.Length == 0) return RunWindow(null);
@@ -30,6 +33,13 @@ namespace Tandem
                     case "--stop": ClaudeApp.Stop(Named(Argument(args))); return 0;
                     case "--side-by-side": ClaudeApp.SideBySide(Store.Load().Profiles, Screen.PrimaryScreen.WorkingArea); return 0;
                     case "--list": return List();
+                    case "--install":
+                        int moved = Installer.Install();
+                        Print(AppInfo.Title + " " + AppInfo.Version + " is installed in " + Installer.Folder
+                              + ". It is in the Start menu and in Settings > Apps."
+                              + (moved > 0 ? " " + moved + " shortcut(s) now open the installed app." : ""));
+                        return 0;
+                    case "--uninstall": Installer.Uninstall(Array.IndexOf(args, "--quiet") > 0); return 0;
                     case "--snapshot": return RunWindow(Argument(args));
                     case "--help": Print(Help); return 0;
                     default: throw new ArgumentException("Unknown option " + args[0] + "\n\n" + Help);
